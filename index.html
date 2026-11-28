@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jade T Apas — Full-Stack Developer</title>
+  <meta name="description" content="Jade T Apas — full-stack developer building web and Android applications." />
+  <meta name="theme-color" content="#000f22" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__mark">JA</div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <div class="loader__count"><span id="loaderCount">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- section transition curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo" data-link>JA<span>.</span></a>
+    <nav class="nav__menu" id="navMenu" aria-label="Main">
+      <a href="#about" data-link>About</a>
+      <a href="#skills" data-link>Skills</a>
+      <a href="#projects" data-link>Projects</a>
+      <a href="#lab" data-link>3D Lab</a>
+      <a href="#journey" data-link>Journey</a>
+      <a href="#contact" class="nav__cta" data-link>Let's talk</a>
+    </nav>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__content container">
+        <div class="hero__text">
+          <p class="hero__hello reveal-up">Hi, I'm <strong>Jade T Apas</strong></p>
+          <h1 class="hero__title" aria-label="Full-Stack Developer">
+            <span class="line"><span class="split">Full-Stack</span></span>
+            <span class="line"><span class="split grad">Developer</span></span>
+          </h1>
+          <p class="hero__intro reveal-up">
+            I'm a full-stack developer. I build complete
+            products end to end — from database to interface — for the web and Android,
+            built to be fast, clean and reliable.
+          </p>
+          <div class="hero__actions reveal-up">
+            <a href="#projects" class="btn btn--primary magnetic" data-link><span>Explore My Work</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#contact" class="btn btn--ghost magnetic" data-link><span>Contact Me</span></a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal-photo">
+          <div class="portrait">
+            <div class="portrait__ring" aria-hidden="true"></div>
+            <picture>
+              <source srcset="assets/img/jade-portrait.webp" type="image/webp" />
+              <img src="assets/img/jade-portrait.jpg" alt="Portrait of Jade T Apas in a black suit under blue light" width="680" height="800" />
+            </picture>
+            <div class="portrait__tag glass"><span class="dot"></span> Open to collaborations</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" data-link aria-label="Scroll to About">
+        <span class="scroll-cue__mouse"><span></span></span>
+        <span class="scroll-cue__label">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media" data-parallax="-40">
+          <div class="about__frame tilt">
+            <picture>
+              <source srcset="assets/img/jade-portrait.webp" type="image/webp" />
+              <img src="assets/img/jade-portrait.jpg" alt="Jade T Apas" width="680" height="800" loading="lazy" />
+            </picture>
+            <div class="about__shine" aria-hidden="true"></div>
+          </div>
+          <div class="about__badge glass">
+            <strong>Jade T Apas</strong>
+            <span>Full-Stack Developer</span>
+          </div>
+        </div>
+
+        <div class="about__body">
+          <p class="kicker anim">About me</p>
+          <h2 class="title anim">I build things people can <em>use</em> — and enjoy using.</h2>
+          <p class="anim">
+            I'm a Computer Science graduate who builds software for real needs: a drivers'
+            association tracking member dues, a child development center managing its lessons,
+            a model that can tell a starfish from a seashell.
+          </p>
+          <p class="anim">
+            I work across full-stack web, Android, and on-device AI research, and I trained at
+            the DICT Caraga Regional Office. I also care a lot about how things look and feel:
+            interface design, 3D, motion, and the small details that make a product feel finished.
+          </p>
+
+          <ul class="interests anim" aria-label="Interests and focus areas">
+            <li>Web development</li><li>Computer vision</li><li>On-device AI</li>
+            <li>Mobile apps</li><li>Photography &amp; gadgets</li><li>Content creation</li>
+          </ul>
+
+          <div class="stats">
+            <div class="stat glass anim"><strong class="count" data-to="5">0</strong><span>Featured projects</span></div>
+            <div class="stat glass anim"><strong class="count" data-to="5">0</strong><span>Skill areas</span></div>
+            <div class="stat glass anim"><strong class="count" data-to="3">0</strong><span>Platforms: web, Android, 3D</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker anim">Skills &amp; expertise</p>
+          <h2 class="title anim">A toolkit that covers the whole build.</h2>
+          <p class="section__lead anim">From the database to the last pixel of animation.</p>
+        </div>
+        <div class="skills__grid" id="skillsGrid"><!-- rendered by js/main.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section projects" id="projects">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker anim">Featured projects</p>
+          <h2 class="title anim">Selected work, built for real people.</h2>
+        </div>
+        <div class="projects__grid" id="projectsGrid"><!-- rendered by js/main.js --></div>
+      </div>
+    </section>
+
+    <!-- ============ 3D LAB ============ -->
+    <section class="section lab" id="lab">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker anim">3D interactive showcase</p>
+          <h2 class="title anim">Move your cursor. The scene listens.</h2>
+          <p class="section__lead anim">Real-time lighting, soft shadows and particles, rendered in your browser with Three.js.</p>
+        </div>
+      </div>
+      <div class="lab__stage container">
+        <div class="lab__canvas-wrap glass">
+          <canvas id="labCanvas" aria-label="Interactive 3D scene"></canvas>
+          <div class="lab__hint">Drag or move to look around</div>
+          <div class="lab__caption" id="labCaption">
+            <strong>Orbit</strong><span>Floating forms circling a glowing core.</span>
+          </div>
+        </div>
+        <div class="lab__tabs" role="tablist" aria-label="3D scenes">
+          <button class="lab__tab is-active" role="tab" aria-selected="true" data-scene="0">Orbit</button>
+          <button class="lab__tab" role="tab" aria-selected="false" data-scene="1">Crystal</button>
+          <button class="lab__tab" role="tab" aria-selected="false" data-scene="2">Wave</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="section journey" id="journey">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker anim">Experience &amp; education</p>
+          <h2 class="title anim">The path so far.</h2>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="timeline__line" aria-hidden="true"><span id="timelineFill"></span></div>
+          <!-- items rendered by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <canvas class="contact__bg" id="contactCanvas" aria-hidden="true"></canvas>
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="kicker anim">Contact</p>
+          <h2 class="title anim">Have an idea? Let's build it.</h2>
+          <p class="anim">Freelance work, collaborations, or a project you want a second pair of hands on — send a message and I'll get back to you.</p>
+          <div class="contact__list anim">
+            <div class="contact__item glass">
+              <span class="contact__label">Email</span>
+              <a id="emailLink" href="#"></a>
+              <button class="copy" id="copyEmail" type="button">Copy</button>
+            </div>
+            <div class="contact__item glass">
+              <span class="contact__label">Location</span>
+              <span>Bayugan City, Philippines</span>
+            </div>
+          </div>
+          <div class="socials anim" id="socials"><!-- rendered by js/main.js --></div>
+        </div>
+
+        <form class="form glass anim" id="contactForm" novalidate>
+          <div class="field">
+            <input id="fName" name="name" type="text" placeholder=" " autocomplete="name" required />
+            <label for="fName">Your name</label>
+          </div>
+          <div class="field">
+            <input id="fEmail" name="email" type="email" placeholder=" " autocomplete="email" required />
+            <label for="fEmail">Email address</label>
+          </div>
+          <div class="field">
+            <select id="fTopic" name="topic">
+              <option>Web development</option>
+              <option>Android app</option>
+              <option>UI/UX design</option>
+              <option>3D / interactive</option>
+              <option>Something else</option>
+            </select>
+            <label for="fTopic" class="is-static">Project type</label>
+          </div>
+          <div class="field">
+            <textarea id="fMsg" name="message" rows="5" placeholder=" " required></textarea>
+            <label for="fMsg">Tell me about your project</label>
+          </div>
+          <p class="form__error" id="formError" role="alert"></p>
+          <button class="btn btn--primary btn--full magnetic" type="submit"><span>Send message</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7-8-1z"/></svg></button>
+          <div class="form__done" id="formDone" hidden>
+            <strong>Message ready.</strong>
+            <p id="formDoneText"></p>
+            <a class="btn btn--ghost" id="mailtoBtn" href="#">Open in email app</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© <span id="year"></span> Jade T Apas. Designed &amp; built by hand.</span>
+      <a href="#home" data-link>Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="Close">×</button>
+      <div class="modal__art" id="modalArt"></div>
+      <div class="modal__body">
+        <p class="kicker" id="modalKind"></p>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <ul class="modal__points" id="modalPoints"></ul>
+        <div class="tags" id="modalTags"></div>
+        <div id="modalLink"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries (pinned) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- App -->
+  <script src="js/data.js"></script>
+  <script src="js/scenes/hero.js"></script>
+  <script src="js/scenes/lab.js"></script>
+  <script src="js/scenes/contact.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
