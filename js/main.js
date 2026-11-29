@@ -115,7 +115,8 @@
       .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut' }, '-=0.1')
       .set(loader, { display: 'none' })
       .add(() => hero && hero.intro(), '-=0.6')
-      .to('.nav', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.5')
+      // clearProps: a leftover transform would trap the fixed mobile menu inside the nav bar
+      .to('.nav', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }, '-=0.5')
       .to('.hero__title .char', { yPercent: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: 0.025 }, '-=0.6')
       .to('.reveal-up', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.12 }, '-=0.9')
       .to('.reveal-photo', { opacity: 1, scale: 1, y: 0, duration: 1.3, ease: 'expo.out' }, '-=1.1')
@@ -294,6 +295,8 @@
     modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (hasGSAP && !reduce) {
+      // Stop a still-running close tween so its onComplete can't hide the modal we're opening (slow devices)
+      gsap.killTweensOf('.modal__backdrop, .modal__panel');
       gsap.to('.modal__backdrop', { opacity: 1, duration: 0.4 });
       gsap.fromTo('.modal__panel', { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'expo.out' });
     } else { $('.modal__backdrop').style.opacity = 1; $('.modal__panel').style.opacity = 1; }
@@ -303,6 +306,7 @@
     if (!modal.classList.contains('is-open')) return;
     const done = () => { modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); };
     if (hasGSAP && !reduce) {
+      gsap.killTweensOf('.modal__backdrop, .modal__panel');
       gsap.to('.modal__backdrop', { opacity: 0, duration: 0.3 });
       gsap.to('.modal__panel', { opacity: 0, y: 20, duration: 0.3, ease: 'power2.in', onComplete: done });
     } else done();

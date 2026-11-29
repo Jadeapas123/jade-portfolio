@@ -129,6 +129,8 @@ window.LabScene = (function () {
     });
     canvas.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
     window.addEventListener('pointerup', () => { dragging = false; });
+    // On touch, a vertical swipe becomes a page scroll and fires pointercancel instead of pointerup
+    canvas.addEventListener('pointercancel', () => { dragging = false; });
     canvas.addEventListener('pointerleave', () => { pointer.tx = 0; pointer.ty = 0; });
 
     let current = 0, busy = false;

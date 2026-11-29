@@ -105,13 +105,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: background .4s, border-color .4s, height .4s;
   border-bottom: 1px solid transparent;
 }
-.nav.is-scrolled {
-  height: 64px;
+/* The frosted bar lives on a pseudo-element: a backdrop-filter (or transform) on .nav itself
+   would make it the containing block of the fixed mobile menu and trap the menu inside the bar. */
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: rgba(0,15,34,.72);
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: var(--line);
+  opacity: 0; transition: opacity .4s;
 }
-.nav__logo { font: 800 24px var(--font-d); letter-spacing: -.04em; }
+.nav.is-scrolled { height: 64px; border-bottom-color: var(--line); }
+.nav.is-scrolled::before { opacity: 1; }
+.nav__logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font: 800 24px var(--font-d); letter-spacing: -.04em; }
 .nav__logo span { color: var(--ink-400); }
 .nav__menu { display: flex; align-items: center; gap: 6px; }
 .nav__menu a {
@@ -135,7 +139,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 860px) {
   .nav__toggle { display: block; z-index: 2; }
   .nav__menu {
-    position: fixed; inset: 0; flex-direction: column; justify-content: center; gap: 8px;
+    position: fixed; inset: 0; flex-direction: column; justify-content: safe center; gap: 8px;
+    padding: calc(var(--nav-h) + 8px) 20px 24px; overflow-y: auto; overscroll-behavior: contain;
     background: rgba(0,15,34,.96); backdrop-filter: blur(20px);
     opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility .4s;
   }
@@ -143,6 +148,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .nav__menu a { font: 700 28px var(--font-d); color: var(--text); padding: 12px 20px; }
   .nav__menu a::after { display: none; }
   .nav__cta { margin: 12px 0 0; font-size: 20px !important; }
+}
+/* Landscape phones: 7 links at 28px don't fit in ~390px of height */
+@media (max-width: 860px) and (max-height: 520px) {
+  .nav__menu { gap: 2px; padding-top: calc(var(--nav-h) - 12px); }
+  .nav__menu a { font-size: 20px; padding: 6px 20px; }
+  .nav__cta { margin-top: 6px; font-size: 17px !important; }
 }
 
 /* ---------- Buttons ---------- */
@@ -231,7 +242,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #7ef0c1; box-shadow: 0 0 10px #7ef0c1; }
 @keyframes float { 50% { transform: translateY(-10px); } }
 
-.scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; color: var(--muted); font-size: 12px; letter-spacing: .1em; }
+.scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; min-width: 44px; color: var(--muted); font-size: 12px; letter-spacing: .1em; }
 .scroll-cue__mouse { width: 24px; height: 38px; border: 1.5px solid rgba(192,230,253,.5); border-radius: 14px; display: flex; justify-content: center; padding-top: 7px; }
 .scroll-cue__mouse span { width: 3px; height: 8px; border-radius: 2px; background: var(--ink-200); animation: wheel 1.8s var(--ease) infinite; }
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
@@ -243,9 +254,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .portrait__tag { left: -4%; }
   .hero { padding-bottom: 120px; }
 }
+@media (max-width: 400px) {
+  .hero__actions .btn { flex: 1 1 auto; }
+}
+/* Landscape phones: stacking puts the headline below the fold, so keep text and portrait side by side */
+@media (max-width: 900px) and (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: auto; padding: calc(var(--nav-h) + 4px) 0 112px; }
+  .hero__content { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); }
+  .hero__visual { order: 0; }
+  .portrait { width: min(240px, 30vw); }
+  .hero__hello { margin-bottom: 10px; }
+  .hero__title { font-size: clamp(32px, 5.6vw, 50px); }
+  .hero__intro { margin: 16px 0 22px; }
+}
 
 /* ---------- Sections ---------- */
-.section { position: relative; padding: clamp(80px, 11vw, 150px) 0; }
+/* overflow-x: clip keeps slide-in start positions (e.g. timeline cards at x: ±60px) from widening
+   the page on phones; unlike hidden it creates no scroll container, so vertical overflow is untouched. */
+.section { position: relative; padding: clamp(80px, 11vw, 150px) 0; overflow-x: clip; }
 .section__head { max-width: 720px; margin-bottom: clamp(40px, 6vw, 70px); }
 .kicker {
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px;
@@ -469,6 +495,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .modal__close { position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,15,34,.6); border: 1px solid var(--line); font-size: 24px; line-height: 1; }
 .modal__close:hover { background: rgba(63,101,147,.6); }
 @media (max-width: 700px) { .modal__panel { grid-template-columns: 1fr; } .modal__art { min-height: 200px; } }
+
+/* ---------- Touch & small-screen readability ---------- */
+/* Touch screens: every tappable thing gets at least a 44×44 hit area */
+@media (pointer: coarse) {
+  .contact__item a, .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .copy { min-height: 44px; min-width: 44px; }
+  .contact__item { padding-block: 8px; }
+}
+/* Phones/tablets (incl. landscape phones and touch tablets): body copy never below 16px */
+@media (max-width: 768px), (pointer: coarse) {
+  .skill p, .project p, .tl p:last-child, .tl__org, .modal__points,
+  .form__done p, .lab__caption span, .form__error { font-size: 16px; }
+}
 
 /* ---------- Motion safety ---------- */
 @media (prefers-reduced-motion: reduce) {
