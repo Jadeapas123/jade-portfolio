@@ -12,7 +12,7 @@ window.SITE = {
     formEndpoint: "",
     // Only links with a URL are shown, so nothing on the page is ever broken.
     socials: [
-      { name: "GitHub", url: "https://github.com/Maskirade", icon: "github" },
+      { name: "GitHub", url: "https://github.com/Jadeapas123", icon: "github" },
       { name: "Facebook", url: "https://www.facebook.com/jade.apas.77", icon: "facebook" },
       { name: "TikTok", url: "https://www.tiktok.com/@all_in_primo", icon: "tiktok" }
     ]
